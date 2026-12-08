@@ -162,6 +162,7 @@ footer .safety{color:var(--ink)}
   </header>
   <aside class="safety" id="safetyBox" aria-label="안전 안내"></aside>
   <div class="video hidden" id="videoBox"></div>
+  <div class="video hidden" id="updatesBox"></div>
 </div>
 <div class="bar">
   <div class="wrap">
@@ -178,7 +179,7 @@ footer .safety{color:var(--ink)}
 </div>
 <script src="tabs.js?v=b26381f830"></script>
 <script src="search.js?v=01a66714cf"></script>
-<script src="guide-data.js?v=552b6652f9"></script>
+<script src="guide-data.js?v=8a15930093"></script>
 <script>
 (function(){
   const T = window.TUTORIAL;
@@ -204,6 +205,12 @@ footer .safety{color:var(--ink)}
     const v = document.getElementById('videoBox');
     v.innerHTML = `<a href="${esc(T.video.url)}" target="_blank" rel="noopener">▶ ${esc(T.video.label)}</a><span>${esc(T.video.note)}</span>`;
     v.classList.remove('hidden');
+  }
+  // 업데이트 소식 단추 — 같은 사이트 안의 쪽(updates.html). url이 비어 있으면 그리지 않는다(첫 소식 공개 때 채움)
+  if (T.updates && T.updates.url) {
+    const u = document.getElementById('updatesBox');
+    u.innerHTML = `<a href="${esc(T.updates.url)}">📰 ${esc(T.updates.label)}</a><span>${esc(T.updates.note)}</span>`;
+    u.classList.remove('hidden');
   }
   document.getElementById('foot').innerHTML =
     `<div class="safety"><h2>⚠ ${esc(T.safety.title)}</h2>${T.safety.lines.map(l => `<p>${rich(l)}</p>`).join('')}</div>` +

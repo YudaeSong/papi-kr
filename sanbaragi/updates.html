@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산바라기 업데이트 소식</title>
+<link rel="icon" href="sanbaragi-icon.png">
+<meta name="description" content="산바라기 앱이 새로 바뀐 내용을 판마다 모아 둡니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="산바라기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="산바라기 업데이트 소식">
+<meta property="og:description" content="산바라기 앱이 새로 바뀐 내용을 판마다 모아 둡니다.">
+<meta property="og:url" content="https://papi.kr/sanbaragi/updates.html">
+<meta property="og:image" content="https://papi.kr/sanbaragi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"MaruBuri";src:url("fonts/MaruBuri-SemiBold.woff2") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"MaruBuri";src:url("fonts/MaruBuri-Bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1d2125; --sub:#5a626d; --line:#e2ddd1;
+  --accent:#1f6f5c; --accent-soft:#e2f0ea; --mark:#c0392b;
+  --tip:#1f6f5c; --tip-bg:#e6f3ee; --warn:#a4481d; --warn-bg:#fbefe7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --card:#1e2125; --ink:#e6e8eb; --sub:#a1a8b2; --line:#30343a;
+    --accent:#5cc3a5; --accent-soft:#1d332d; --mark:#e5584a;
+    --tip:#5cc3a5; --tip-bg:#1b2f29; --warn:#f0a07a; --warn-bg:#36251e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --card:#1e2125; --ink:#e6e8eb; --sub:#a1a8b2; --line:#30343a;
+  --accent:#5cc3a5; --accent-soft:#1d332d; --mark:#e5584a;
+  --tip:#5cc3a5; --tip-bg:#1b2f29; --warn:#f0a07a; --warn-bg:#36251e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--tabs-h,0px) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "MaruBuri","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;overflow-wrap:anywhere;word-break:keep-all}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.top{padding:32px 0 16px}
+header.top h1{margin:0 0 6px;font-size:30px;line-height:1.3}
+header.top p{margin:0 0 8px;color:var(--sub)}
+.safety{background:var(--warn-bg);border-left:5px solid var(--warn);border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.safety h2{margin:0 0 4px;font-size:19px;color:var(--warn)}
+.safety p{margin:0 0 4px}
+.safety a.go{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:8px;background:var(--warn);color:var(--bg);text-decoration:none;font-weight:700}
+.video{margin:0 0 16px}
+.video a{display:inline-block;padding:11px 18px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:700}
+.video span{display:block;margin-top:6px;color:var(--sub);font-size:16px}
+@media print{.video{display:none}}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.count{color:var(--sub);font-size:16px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.jump a{font-size:16px;padding:5px 12px;border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line)}
+.jump a:hover{color:var(--accent);background:var(--accent-soft)}
+main{padding:12px 0 40px}
+section.part{margin-top:28px}
+section.part>h2{margin:0 0 6px;font-size:25px;line-height:1.35;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+.intro{color:var(--sub);margin:8px 0 14px}
+.part-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.part-head .intro{flex:1 1 280px;margin:8px 0}
+button.toggle{font:inherit;font-size:16px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+section.group{margin-top:24px}
+section.group>h3{margin:0 0 4px;font-size:21px;color:var(--accent)}
+section.group>.intro{margin:0 0 8px}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+details.sec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:54px;padding:10px 16px;font-size:18px;font-weight:700;line-height:1.45}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"▾";margin-left:auto;flex:none;color:var(--sub);transition:transform .15s}
+details.sec[open]>summary::after{transform:rotate(180deg)}
+details.sec>summary:hover{color:var(--accent)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 17px/32px "MaruBuri",system-ui;text-align:center}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 26px;padding:0 16px 16px;border-top:1px solid var(--line)}
+.body.noshot{grid-template-columns:minmax(0,1fr)}
+.text{min-width:0;padding-top:14px}
+.when{margin:0 0 12px;color:var(--sub)}
+h4.flow{margin:14px 0 8px;font-size:17px;color:var(--accent)}
+h4.flow:first-child{margin-top:0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:10px;margin:0 0 10px}
+.steps .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mark);color:#fff;font:700 16px/28px "MaruBuri",system-ui;text-align:center;margin-top:1px}
+.steps .t{min-width:0;flex:1}
+.box{border-radius:10px;padding:10px 14px;margin:10px 0}
+.box.tip{background:var(--tip-bg);border-left:4px solid var(--tip)}
+.box.warn{background:var(--warn-bg);border-left:4px solid var(--warn)}
+.box .h{display:block;color:var(--tip)}
+.box.warn .h{color:var(--warn)}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:4px 0}
+.shots{display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:14px;min-width:0}
+figure.shot{margin:0;width:100%;max-width:270px}
+.phone{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.12);background:#000;line-height:0}
+.phone img{width:100%;height:auto;display:block}
+.phone .ph{line-height:1.5;min-height:150px;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:16px;background:repeating-linear-gradient(45deg,#2a2d31 0 12px,#24272b 12px 24px)}
+.phone .mk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--mark);color:#fff;font:700 16px/28px "MaruBuri",system-ui;text-align:center;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.4)}
+figure.shot figcaption{font-size:16px;color:var(--sub);text-align:center;margin-top:6px;line-height:1.5}
+.hidden{display:none!important}
+.empty{color:var(--sub);padding:40px 0;text-align:center}
+footer{color:var(--sub);padding-bottom:48px}
+footer p{margin:6px 0}
+footer .safety{color:var(--ink)}
+@media (min-width:861px){
+  html{scroll-padding-top:calc(var(--tabs-h,0px) + 128px)}
+  .bar{position:sticky;top:var(--tabs-h,0px);z-index:5}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  header.top{padding-top:22px}
+  header.top h1{font-size:26px}
+  .body{grid-template-columns:minmax(0,1fr);padding:0 12px 14px}
+  details.sec>summary{padding:10px 12px}
+  figure.shot{max-width:260px}
+}
+@media print{
+  .bar,.safety a.go,button.toggle{display:none!important}
+  body{font-size:12pt;background:#fff;color:#000}
+  details.sec{break-inside:avoid;border-color:#bbb}
+  section.part{break-before:page}
+  details.sec>summary::after{display:none}
+  .body{grid-template-columns:minmax(0,1fr) 46mm}
+  figure.shot{max-width:46mm}
+  .phone{box-shadow:none}
+}
+/* 문서 전환 탭 — 세 문서가 같은 탭을 쓴다 */
+.doc-tabs{background:var(--accent-soft);border-bottom:3px solid var(--accent);padding:12px 16px 0}
+.doc-tabs>div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px}
+.doc-brand{display:flex;align-items:center;gap:10px;align-self:center;padding-bottom:12px;color:var(--ink);font-size:24px;font-weight:700;line-height:1.2;text-decoration:none;word-break:keep-all}
+.doc-brand img{width:44px;height:auto;border-radius:10px;display:block}
+.doc-tabs .tabs{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.doc-tabs .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;padding:8px 6px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--card);color:var(--accent);font-size:19px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;word-break:keep-all;overflow-wrap:break-word}
+.doc-tabs .tabs a small{margin-top:3px;color:var(--sub);font-size:13px;font-weight:600}
+.doc-tabs .tabs a:hover{box-shadow:inset 0 -3px 0 var(--accent)}
+.doc-tabs a:focus-visible{outline:3px solid var(--mark,var(--accent));outline-offset:-3px}
+.doc-tabs .tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.doc-tabs .tabs a[aria-current="page"]:hover{box-shadow:none}
+.doc-tabs .tabs a[aria-current="page"] small{color:var(--bg);opacity:.9}
+@media (max-width:640px){.doc-tabs{padding:8px 8px 0}.doc-brand{font-size:20px;padding:0 0 2px 4px}.doc-brand img{width:32px;border-radius:8px}.doc-tabs .tabs{flex-basis:100%;gap:4px}.doc-tabs .tabs a{min-height:62px;padding:6px 3px;font-size:15px}.doc-tabs .tabs a small{font-size:12px}}
+@media print{.doc-tabs{display:none}}
+.doc-tabs{position:sticky;top:0;z-index:30}
+.to-top{position:fixed;left:var(--top-x,auto);right:auto;top:calc(50% + var(--tabs-h,0px) / 2);z-index:25;width:52px;height:52px;border:0;border-radius:50%;background:var(--accent);color:var(--bg);font:700 26px/52px "MaruBuri",system-ui;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 8px));transition:opacity .2s,transform .2s,visibility .2s}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(-50%)}
+.to-top.corner{left:auto;right:16px;top:auto;bottom:16px;transform:translateY(8px)}
+.to-top.corner.show{transform:none}
+.to-top:hover{filter:brightness(1.12)}
+.to-top:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:640px){.doc-tabs .tabs a small{display:none}.doc-tabs .tabs a{min-height:48px}.to-top{width:44px;height:44px;font-size:22px;line-height:44px}.to-top.show{opacity:.85}}
+@media print{.to-top{display:none}}
+
+/* 업데이트 소식 — 판마다 한 칸, 새 소식이 위 */
+.news{list-style:none;margin:0 0 40px;padding:0}
+.news>li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.news .meta{color:var(--sub);font-size:15px;margin:0 0 4px}
+.news h2{margin:0 0 8px;font-size:22px;line-height:1.4}
+.news p{margin:0 0 10px}
+.news a.play{display:inline-block;margin:2px 0 12px;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:700}
+.news h3{margin:10px 0 4px;font-size:17px;color:var(--accent)}
+.news ul{margin:0;padding-left:20px}
+.news ul li{margin:0 0 4px}
+.empty{color:var(--sub)}
+.back{margin:0 0 16px}
+</style>
+</head>
+<body>
+<nav class="doc-tabs" id="docTabs" aria-label="안내 문서 선택"><div><a class="doc-brand" href="index.html"><img src="sanbaragi-icon.png" alt="" width="44" height="43">산바라기</a><div class="tabs"><a href="index.html">이용하기<small>튜토리얼</small></a><a href="features.html">한눈에 기능보기<small>기능 목록</small></a><a href="manual.html">사용자 매뉴얼<small>화면별 설명</small></a></div></div></nav>
+<div class="wrap">
+  <header class="top">
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+  </header>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<script src="tabs.js?v=b26381f830"></script>
+<script src="updates-data.js?v=a38725773a"></script>
+<script>
+(function(){
+  const U = window.UPDATES;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.title = U.title;
+  document.getElementById('title').textContent = U.title;
+  document.getElementById('lead').textContent = U.lead;
+  // published가 true인 칸만 보인다(공개 전 초안은 데이터에만 있음). 배열 순서 = 화면 순서(새 소식을 맨 앞에 넣는다)
+  const items = U.items.filter(it => it.published);
+  const one = it => {
+    const meta = [it.date, it.version ? `앱 ${it.version}` : ''].filter(Boolean).join(' · ');
+    const play = /^https:\/\//.test(it.video || '') ? `<a class="play" href="${esc(it.video)}" target="_blank" rel="noopener">▶ 쇼츠로 보기</a>` : '';
+    const others = (it.others || []).length ? `<h3>그 밖에 바뀐 것</h3><ul>${it.others.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : '';
+    return `<li><p class="meta">${esc(meta)}</p><h2>${esc(it.title)}</h2><p>${esc(it.desc)}</p>${play}${others}</li>`;
+  };
+  document.getElementById('main').innerHTML = items.length ? `<ol class="news">${items.map(one).join('')}</ol>` : `<p class="empty">아직 올라온 소식이 없습니다.</p>`;
+  document.getElementById('foot').innerHTML = `<p class="back"><a href="index.html">← 이용하기로 돌아가기</a></p>`;
+})();
+</script>
+</body>
+</html>
