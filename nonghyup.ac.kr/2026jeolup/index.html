@@ -71,6 +71,7 @@ table.t th{color:var(--muted);font-weight:600;white-space:nowrap;background:var(
 .tag.keep{background:var(--code);color:var(--muted)}
 .tag.info{background:var(--info-soft);color:var(--info)}
 .tag.red{background:var(--del-soft);color:var(--del)}
+body.ro .chip,body.ro .fbchip{cursor:default}
 .callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin:12px 0}
 .callout.warn{border-color:var(--chg);background:var(--chg-soft)}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted);margin:8px 0 14px}
@@ -311,7 +312,7 @@ details.cmt .cin .btn{white-space:nowrap}
     <div class="titlebar">
       <div class="grow">
         <h1>2026학년도 졸업인증제도 개편에 따른 학사시스템 고도화<span class="tag chg" style="font-size:13px;vertical-align:4px">2차 자료 · 인터뷰 결과 반영(2026-11-18)</span></h1>
-        <div class="pinfo small muted"><span>프로젝트 시작일 <b>2026-11-17</b></span><span>종료일 <b>2026-12-11</b></span><span>현업 담당자 <b>손정의 과장</b> <a href="mailto:lovely2635@nonghyup.ac.kr">lovely2635@nonghyup.ac.kr</a></span></div>
+        <div class="pinfo small muted"><span>프로젝트 시작일 <b>2026-11-17</b></span><span>종료일 <b>2026-12-11</b></span><span>현업 담당자 <b>손의정 과장</b> <a href="mailto:lovely2635@nonghyup.ac.kr">lovely2635@nonghyup.ac.kr</a></span></div>
       </div>
       <span class="dirty" id="dirtyMark" hidden>저장 안 된 변경 있음</span>
       <button class="btn pri" data-act="datajs" title="지금 답변·추가 질문을 담은 졸업인증개편작업.data.js를 내려받습니다">저장</button>
@@ -415,7 +416,10 @@ const QUESTIONS = BASEQ.slice();                 // 정규 질문 + 추가 질�
 const DATA_HEAD = "// 졸업인증개편작업 데이터 파일 — 내용은 순수 JSON입니다(편집 시 JSON 문법 유지). HTML과 같은 폴더에 두세요.";
 /* API 모드 — data.js에 API 키(Apps Script 웹 앱 주소)가 있을 때만 켜진다. 웹게시.mjs가 배포 사본에만 넣으므로 로컬 file:// 원본은 지금과 같다 */
 const API = window.INTERVIEW_DATA.API || '';
-const APIMODE = !!API;
+/* 열람 전용 — 현업 공유가 끝난 뒤 웹게시.mjs --closed 로 게시한 사본(data.js에 CLOSED 키, API 키 없음).
+   코드 없이 data.js 값만 보여 주고, 입력·확정·질문 추가·저장은 막는다(브라우저에도 저장하지 않음) */
+const CLOSED = window.INTERVIEW_DATA.CLOSED || '';
+const APIMODE = !!API && !CLOSED;
 function shotHtml(id){
   const im = IMGS[id] || {}, nt = SHOT_NOTE[id] || {};
   const one = (k, label, cls) => '<div class="shot"><div class="cap"><span class="tag '+cls+'">'+label+'</span>'+(k==='asis'?(nt.asiscap||'개발 서버 실제 화면(이름·학번 가림)'):'실제 시스템 디자인에 맞춘 개편 후 화면 — 주황 점선이 바뀌는 곳')+'</div>'+
@@ -452,11 +456,11 @@ let S = {meta:{}, q:{}, scr:{}, fb:{}, extra:'', addQ:[]};
 /* data.js에 보관된 답변(ANSWERS) — 이 브라우저(localStorage)에 저장된 것이 없을 때의 시작 상태 */
 function fileState(){ let a = {}; try{ a = JSON.parse(JSON.stringify(window.INTERVIEW_DATA.ANSWERS || {})); }catch(e){} return Object.assign({meta:{}, q:{}, scr:{}, fb:{}, extra:'', addQ:[]}, a); }
 /* API 모드(배포 사본)는 시트가 원본 — 이 브라우저(localStorage)의 옛 저장값을 읽지 않는다. 미전송 대기열은 apiReadPending()이 따로 읽는다 */
-function load(){ S = fileState(); if(!APIMODE){ try{ const v = localStorage.getItem(KEY); if(v){ const o = JSON.parse(v); S = Object.assign({meta:{}, q:{}, scr:{}, fb:{}, extra:'', addQ:[]}, o); } }catch(e){} } cleanS(); }
+function load(){ S = fileState(); if(!APIMODE && !CLOSED){ try{ const v = localStorage.getItem(KEY); if(v){ const o = JSON.parse(v); S = Object.assign({meta:{}, q:{}, scr:{}, fb:{}, extra:'', addQ:[]}, o); } }catch(e){} } cleanS(); }
 /* 저장 데이터 정리 — id 없는 요소에서 생긴 S.q["undefined"] 키는 버린다. 확정일(dt)은 확정 처리(markDone)로만 기록한다 */
 function cleanS(){ if(!S.q || typeof S.q!=='object') S.q = {}; delete S.q['undefined']; delete S.q['']; if(!Array.isArray(S.addQ)) S.addQ = []; }
 let saveT;
-function save(){ if(APIMODE){ apiSave(); return; } clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 200); setDirty(true); }
+function save(){ if(CLOSED) return; if(APIMODE){ apiSave(); return; } clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }, 200); setDirty(true); }
 /* 저장 안 된 변경 — 마지막 「저장」(data.js 내려받기) 이후 바뀐 것이 있는지. 이 탭 세션 기준(sessionStorage, 안 되면 메모리) */
 const DIRTY_KEY = KEY + '-dirty';
 let dirty = false;
@@ -871,6 +875,23 @@ function paintAll(){
   qsa('[data-cmt]').forEach(paintCmt);
   markScrDots(); paintDirty();
   if(APIMODE) apiPaintSt();
+  if(CLOSED) roLock();
+}
+/* 열람 전용 — 입력칸은 읽기만(값은 보이게 readOnly·disabled), 편집 단추는 누르지 못하게 */
+function roLock(){
+  qsa('.q textarea, .q input, [data-fbkey] textarea, [data-meta]').forEach(e=>{ e.readOnly = true; });
+  qsa('.q select').forEach(e=>{ e.disabled = true; });
+}
+const RO_CLICK = '.q .chip, .fbchip, [data-done], [data-undo], [data-uq-edit], [data-uq-del], [data-act="datajs"], [data-act="deploy"]';
+function initClosed(){
+  if(!CLOSED) return;
+  document.body.classList.add('ro');
+  document.addEventListener('click', e=>{ if(e.target.closest(RO_CLICK)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  qsa('[data-act="datajs"], [data-act="deploy"], #addQBox').forEach(e=>e.remove());
+  qs('.pinfo').insertAdjacentHTML('beforeend', '<span><span class="tag chg">현업 공유 종료 · 열람 전용</span></span>'+(window.INTERVIEW_DATA.PUBLISHED ? '<span>게시 <b>'+esc(window.INTERVIEW_DATA.PUBLISHED)+'</b></span>' : ''));
+  const p = qs('#s-q .lead');
+  if(p) p.textContent = '현업 공유가 끝나 열람만 할 수 있습니다. 확정되지 않은 채 남은 질문과 그 답·메모입니다. 확정된 질문은 5번 「결정사항·이슈」의 인터뷰 확정내역에 있습니다.';
+  roLock();
 }
 
 /* ============================== API 모드 — 구글 시트(Apps Script 웹 앱)와 읽고 쓰기 ==============================
@@ -886,8 +907,8 @@ const U_FLOOR = BASEQ.reduce((n,q)=>{ const m = /^U(\d+)$/.exec(q.id||''); retur
 let ME = null, CODE = '', READY = false, LASTSEQ = 0, COMMENTS = [], NEWS = [];
 let flushT = null, retryT = null, flushing = false, netFail = false, renderLater = false;
 /* 확정 처리·되돌리기는 dev만(로컬 모드는 그대로) */
-const canDone = () => !APIMODE || !!(ME && ME.role==='dev');
-function apiCanEditQ(id){ return !APIMODE || !!(ME && (ME.role==='dev' || AQBY[id]===ME.name)); }
+const canDone = () => !CLOSED && (!APIMODE || !!(ME && ME.role==='dev'));
+function apiCanEditQ(id){ if(CLOSED) return false; return !APIMODE ||!!(ME && (ME.role==='dev' || AQBY[id]===ME.name)); }
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k, v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
 const clone = v => v==null ? v : JSON.parse(JSON.stringify(v));
@@ -1257,6 +1278,7 @@ if(io) secs.forEach(s=>io.observe(s));
 window.addEventListener('load', paintAll);
 paintAll();
 initApi();
+initClosed();
 </script>
 </body>
 </html>
