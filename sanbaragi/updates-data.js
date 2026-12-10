@@ -38,8 +38,7 @@ window.UPDATES = {
       id: 'u00', published: true, date: '2026-12-02', version: '1.0.0 (348)', since: '', jobs: [],
       title: '산바라기 첫 출시',
       desc: '한국의 산만을 위해 만든 등산 앱 산바라기가 Play 스토어에 정식으로 나왔습니다. 들머리에 닿으면 산행 기록이 알아서 시작되고, 등산로를 벗어나면 음성·진동으로 바로 알려 드립니다. 폰은 주머니에 넣어 두세요 — 기록과 길 안내, 안전 알림은 산바라기가 맡습니다.',
-      video: '',
-      othersTitle: '주요 기능',
+      video: 'https://www.youtube.com/watch?v=q8wrQsMcTeE',      othersTitle: '주요 기능',
       others: [
         '들머리 도착 알림과 등산 기록 자동 시작 — 날머리에 돌아오면 기록을 마무리할지 묻습니다',
         '경로 이탈 음성·진동 알림 — 돌아오지 않으면 1분 뒤와 2분 뒤에 다시 알립니다',
