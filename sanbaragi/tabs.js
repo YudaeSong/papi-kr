@@ -1,4 +1,4 @@
-// 안내 문서 3종 공통 — 상단 탭 고정 높이 계산과 「맨 위로」 버튼.
+// 안내 문서 4종 공통 — 상단 탭 고정 높이 계산과 「맨 위로」 버튼.
 (() => {
   const nav = document.getElementById('docTabs');
   const tabs = nav.querySelector('.tabs');

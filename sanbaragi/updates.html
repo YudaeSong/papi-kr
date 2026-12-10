@@ -127,12 +127,12 @@ footer .safety{color:var(--ink)}
   figure.shot{max-width:46mm}
   .phone{box-shadow:none}
 }
-/* 문서 전환 탭 — 세 문서가 같은 탭을 쓴다 */
+/* 문서 전환 탭 — 네 문서가 같은 탭을 쓴다 */
 .doc-tabs{background:var(--accent-soft);border-bottom:3px solid var(--accent);padding:12px 16px 0}
 .doc-tabs>div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px}
 .doc-brand{display:flex;align-items:center;gap:10px;align-self:center;padding-bottom:12px;color:var(--ink);font-size:24px;font-weight:700;line-height:1.2;text-decoration:none;word-break:keep-all}
 .doc-brand img{width:44px;height:auto;border-radius:10px;display:block}
-.doc-tabs .tabs{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.doc-tabs .tabs{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .doc-tabs .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;padding:8px 6px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--card);color:var(--accent);font-size:19px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;word-break:keep-all;overflow-wrap:break-word}
 .doc-tabs .tabs a small{margin-top:3px;color:var(--sub);font-size:13px;font-weight:600}
 .doc-tabs .tabs a:hover{box-shadow:inset 0 -3px 0 var(--accent)}
@@ -152,11 +152,16 @@ footer .safety{color:var(--ink)}
 @media (max-width:640px){.doc-tabs .tabs a small{display:none}.doc-tabs .tabs a{min-height:48px}.to-top{width:44px;height:44px;font-size:22px;line-height:44px}.to-top.show{opacity:.85}}
 @media print{.to-top{display:none}}
 
-/* 업데이트 소식 — 판마다 한 칸, 새 소식이 위 */
-.news{list-style:none;margin:0 0 40px;padding:0}
-.news>li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
-.news .meta{color:var(--sub);font-size:15px;margin:0 0 4px}
+/* 업데이트 소식 — 판마다 한 줄(왼쪽 판·날짜 | 오른쪽 내용), 새 판이 위 */
+.news{list-style:none;margin:0 0 40px;padding:0;border-top:1px solid var(--line)}
+.news>li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.news .ver{position:relative;padding-left:18px}
+.news .ver::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.news .ver b{display:block;font-size:19px;line-height:1.4;color:var(--accent)}
+.news .ver span{display:block;color:var(--sub);font-size:15px}
+.news .what{min-width:0}
 .news h2{margin:0 0 8px;font-size:22px;line-height:1.4}
+@media (max-width:640px){.news>li{grid-template-columns:minmax(0,1fr);gap:6px}.news .ver b,.news .ver span{display:inline;margin-right:8px}}
 .news p{margin:0 0 10px}
 .news a.play{display:inline-block;margin:2px 0 12px;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:700}
 .news h3{margin:10px 0 4px;font-size:17px;color:var(--accent)}
@@ -167,7 +172,7 @@ footer .safety{color:var(--ink)}
 </style>
 </head>
 <body>
-<nav class="doc-tabs" id="docTabs" aria-label="안내 문서 선택"><div><a class="doc-brand" href="index.html"><img src="sanbaragi-icon.png" alt="" width="44" height="43">산바라기</a><div class="tabs"><a href="index.html">이용하기<small>튜토리얼</small></a><a href="features.html">한눈에 기능보기<small>기능 목록</small></a><a href="manual.html">사용자 매뉴얼<small>화면별 설명</small></a></div></div></nav>
+<nav class="doc-tabs" id="docTabs" aria-label="안내 문서 선택"><div><a class="doc-brand" href="index.html"><img src="sanbaragi-icon.png" alt="" width="44" height="43">산바라기</a><div class="tabs"><a href="index.html">이용하기<small>튜토리얼</small></a><a href="features.html">한눈에 기능보기<small>기능 목록</small></a><a href="manual.html">사용자 매뉴얼<small>화면별 설명</small></a><a href="updates.html" aria-current="page">업데이트 소식<small>버전별 변경</small></a></div></div></nav>
 <div class="wrap">
   <header class="top">
     <h1 id="title"></h1>
@@ -176,8 +181,8 @@ footer .safety{color:var(--ink)}
   <main id="main"></main>
   <footer id="foot"></footer>
 </div>
-<script src="tabs.js?v=b26381f830"></script>
-<script src="updates-data.js?v=a38725773a"></script>
+<script src="tabs.js?v=aeb868ae57"></script>
+<script src="updates-data.js?v=d9fa75fda6"></script>
 <script>
 (function(){
   const U = window.UPDATES;
@@ -188,10 +193,10 @@ footer .safety{color:var(--ink)}
   // published가 true인 칸만 보인다(공개 전 초안은 데이터에만 있음). 배열 순서 = 화면 순서(새 소식을 맨 앞에 넣는다)
   const items = U.items.filter(it => it.published);
   const one = it => {
-    const meta = [it.date, it.version ? `앱 ${it.version}` : ''].filter(Boolean).join(' · ');
+    const ver = `<div class="ver"><b>${esc(it.version || '다음 판')}</b><span>${esc(it.date ? `(${it.date})` : '')}</span></div>`;
     const play = /^https:\/\//.test(it.video || '') ? `<a class="play" href="${esc(it.video)}" target="_blank" rel="noopener">▶ 쇼츠로 보기</a>` : '';
     const others = (it.others || []).length ? `<h3>그 밖에 바뀐 것</h3><ul>${it.others.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : '';
-    return `<li><p class="meta">${esc(meta)}</p><h2>${esc(it.title)}</h2><p>${esc(it.desc)}</p>${play}${others}</li>`;
+    return `<li>${ver}<div class="what"><h2>${esc(it.title)}</h2><p>${esc(it.desc)}</p>${play}${others}</div></li>`;
   };
   document.getElementById('main').innerHTML = items.length ? `<ol class="news">${items.map(one).join('')}</ol>` : `<p class="empty">아직 올라온 소식이 없습니다.</p>`;
   document.getElementById('foot').innerHTML = `<p class="back"><a href="index.html">← 이용하기로 돌아가기</a></p>`;
