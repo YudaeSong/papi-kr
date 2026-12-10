@@ -182,7 +182,7 @@ footer .safety{color:var(--ink)}
   <footer id="foot"></footer>
 </div>
 <script src="tabs.js?v=aeb868ae57"></script>
-<script src="updates-data.js?v=d9fa75fda6"></script>
+<script src="updates-data.js?v=9700e84baa"></script>
 <script>
 (function(){
   const U = window.UPDATES;
@@ -195,7 +195,7 @@ footer .safety{color:var(--ink)}
   const one = it => {
     const ver = `<div class="ver"><b>${esc(it.version || '다음 판')}</b><span>${esc(it.date ? `(${it.date})` : '')}</span></div>`;
     const play = /^https:\/\//.test(it.video || '') ? `<a class="play" href="${esc(it.video)}" target="_blank" rel="noopener">▶ 쇼츠로 보기</a>` : '';
-    const others = (it.others || []).length ? `<h3>그 밖에 바뀐 것</h3><ul>${it.others.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : '';
+    const others = (it.others || []).length ? `<h3>${esc(it.othersTitle || '그 밖에 바뀐 것')}</h3><ul>${it.others.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : '';
     return `<li>${ver}<div class="what"><h2>${esc(it.title)}</h2><p>${esc(it.desc)}</p>${play}${others}</div></li>`;
   };
   document.getElementById('main').innerHTML = items.length ? `<ol class="news">${items.map(one).join('')}</ol>` : `<p class="empty">아직 올라온 소식이 없습니다.</p>`;
