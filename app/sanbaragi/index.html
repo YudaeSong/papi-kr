@@ -59,9 +59,27 @@ ul.facts li{background:var(--card);border:1px solid var(--line);border-radius:10
 <script>
 // 쓰는 곳 → Play UTM. 새 캠페인이 생기면 여기에 한 줄을 더한다(기획 4절).
 var SOURCES = {
-  ig:  ['instagram', 'bio',   'sb_main_bio'],
+  ig: ['instagram', 'bio', 'sb_main_bio'],
   igs: ['instagram', 'story', 'sb_kr_w0_r1'],
-  dm:  ['instagram', 'dm',    'sb_kr_w0_dm']
+  'igs-w0k1': ['instagram', 'story', 'sb_kr_w0_k1'],
+  'igs-w2r6': ['instagram', 'story', 'sb_kr_w2_r6'],
+  'igs-w2r2': ['instagram', 'story', 'sb_kr_w2_r2'],
+  'igs-w4r3': ['instagram', 'story', 'sb_kr_w4_r3'],
+  'igs-w4k2': ['instagram', 'story', 'sb_kr_w4_k2'],
+  'igs-w6r4': ['instagram', 'story', 'sb_kr_w6_r4'],
+  'igs-w6k3': ['instagram', 'story', 'sb_kr_w6_k3'],
+  'igs-w8r5': ['instagram', 'story', 'sb_kr_w8_r5'],
+  'igs-w8k4': ['instagram', 'story', 'sb_kr_w8_k4'],
+  'igs-w10r7': ['instagram', 'story', 'sb_kr_w10_r7'],
+  'igs-w2challenge': ['instagram', 'story', 'sb_kr_w2_challenge'],
+  dm: ['instagram', 'dm', 'sb_kr_w0_dm'],
+  'dm-w2keyword': ['instagram', 'dm', 'sb_kr_w2_keyword'],
+  wgs: ['papi', 'web', 'sb_kr_w4_wolgansan'],
+  sms: ['papi', 'web', 'sb_kr_w5_saramsan'],
+  kjs: ['papi', 'web', 'sb_kr_w5_kookje'],
+  brv: ['papi', 'web', 'sb_kr_w5_bravo'],
+  rtf: ['papi', 'web', 'sb_kr_w5_routefinders'],
+  mtv: ['papi', 'web', 'sb_kr_w5_mountaintv']
 };
 var DEFAULT_SOURCE = ['papi', 'web', 'sb_install'];
 // 안드로이드 단추 링크 방식: 'https' = Play 주소(기본), 'intent' = Play 앱 직접 호출(실패하면 Play 웹).
