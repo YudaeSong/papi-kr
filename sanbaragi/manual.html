@@ -16,9 +16,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 탭 이동 때 출렁이지 않게: 글꼴은 미리 받고(교체 없음 — optional), 첫 그림은 본문을 다 만든 뒤(#docReady)로 미룬다 -->
+<link rel="preload" href="fonts/MaruBuri-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/MaruBuri-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="expect" href="#docReady" blocking="render">
 <style>
-@font-face{font-family:"MaruBuri";src:url("fonts/MaruBuri-SemiBold.woff2") format("woff2");font-weight:400 600;font-display:swap}
-@font-face{font-family:"MaruBuri";src:url("fonts/MaruBuri-Bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"MaruBuri";src:url("fonts/MaruBuri-SemiBold.woff2") format("woff2");font-weight:400 600;font-display:optional}
+@font-face{font-family:"MaruBuri";src:url("fonts/MaruBuri-Bold.woff2") format("woff2");font-weight:700 900;font-display:optional}
 :root{
   --bg:#f6f4ee; --card:#ffffff; --ink:#1d2125; --sub:#5a626d; --line:#e2ddd1;
   --accent:#1f6f5c; --accent-soft:#e2f0ea; --mark:#c0392b;
@@ -252,5 +256,6 @@ nav.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
   toc.addEventListener('click', e => { if (e.target.tagName === 'A') closeToc(); });
 })();
 </script>
+<div id="docReady" hidden></div>
 </body>
 </html>
