@@ -162,6 +162,25 @@ if (samsung) {
   sb.onclick = () =>
     ready.then(fs => navigator.share({files: fs})).catch(() => {});
 })();
+// 인스타·카톡 등 앱 안 브라우저는 내려받기·파일 공유가 막혀 있다(인스타는 jpg를 외부 브라우저 그림 보기로만 넘김)
+// → 받기 단추를 「크롬으로 열기」로 바꾸고, 크롬에서 이 쪽을 다시 열게 한다. 위의 삼성·크롬 받기 규칙은 앱 밖에서 그대로 쓴다
+(() => {
+  const ua = navigator.userAgent;
+  if (!/Instagram|FBAN|FBAV|FB_IAB|KAKAOTALK|NAVER\(inapp|Line\/|DaumApps/i.test(ua)) return;
+  const url = location.href.split('#')[0], android = /Android/i.test(ua);
+  const openOut = () => {
+    if (/KAKAOTALK/i.test(ua)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    else if (android) location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+  };
+  document.getElementById('shareWrap').hidden = true;
+  dl.className = 'btn dl'; dl.textContent = android ? '크롬으로 열어서 이미지 받기' : '외부 브라우저로 열어서 받기';
+  dl.onclick = openOut;
+  [...th.children].forEach(a => a.onclick = e => { e.preventDefault(); openOut(); });
+  const how = android ? '아래 단추를 누르면 크롬에서 이 쪽이 다시 열립니다. 안 열리면 오른쪽 위 <b>⋮</b> → <b>외부 브라우저에서 열기</b>.'
+                      : '오른쪽 위 <b>⋯</b> → <b>외부 브라우저에서 열기</b>를 누른 뒤 받으세요.';
+  document.getElementById('step1').innerHTML = '<b>앱 안 화면에서는 사진이 저장되지 않아요.</b> ' + how;
+  document.querySelector('.hint').textContent = '크롬에서 열리면 「이미지 5장 받기」를 누르세요.';
+})();
 const msg = document.getElementById('msg');
 document.getElementById('copy').onclick = async () => {
   const t = document.getElementById('txt').innerText;
