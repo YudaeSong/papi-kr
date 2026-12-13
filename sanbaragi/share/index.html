@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산바라기 지인에게 추천하기 — 이미지 5장 · 소개 글</title>
+<meta name="description" content="산바라기를 모임에 소개해 주세요. 이미지 5장과 붙여 넣을 소개 글을 한곳에.">
+<meta property="og:title" content="산바라기 지인에게 추천하기 — 이미지 5장 · 소개 글">
+<meta property="og:description" content="폰은 주머니에, 산행은 산바라기가. 모임에 그대로 올릴 이미지와 글">
+<meta property="og:image" content="https://papi.kr/sanbaragi/share/sanbaragi-1.jpg">
+<link rel="icon" href="../sanbaragi-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'MaruBuri','Noto Sans KR','Malgun Gothic',sans-serif;background:#F3EEE3;color:#12191F;word-break:keep-all;line-height:1.5}
+header{background:#12191F;color:#F3EEE3;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:22%;background:#fff}
+header b{font-size:20px} header span{display:block;font-size:13px;opacity:.8}
+.wrap{max-width:1000px;margin:0 auto;padding:12px}
+.thanks{font-size:14px;margin:4px 2px 10px}
+.steps{background:#fff;border-left:5px solid #D5A246;border-radius:8px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.steps li{margin-left:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.col{min-width:0;background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.col h2{font-size:15px;margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:13px 6px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.dl{background:#347368;color:#fff}
+.cp{background:#BC4B36;color:#fff}
+.sub{display:block;margin-top:6px;font-size:12.5px;text-align:center;color:#347368}
+.sub button{background:none;border:0;font:inherit;color:#347368;text-decoration:underline;cursor:pointer}
+.thumbs{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.thumbs a{display:block;position:relative}
+.thumbs img{width:100%;border-radius:6px;display:block}
+.thumbs i{position:absolute;left:4px;top:4px;background:rgba(18,25,31,.75);color:#fff;font-style:normal;font-size:11px;border-radius:4px;padding:0 5px}
+.text{margin-top:10px;white-space:pre-wrap;font-size:13px;background:#F3EEE3;border-radius:8px;padding:10px;border:1px dashed #b9ae98;overflow-wrap:anywhere}
+.msg{height:18px;font-size:12.5px;text-align:center;color:#BC4B36;margin-top:4px}
+footer{text-align:center;font-size:12.5px;color:#555;padding:16px}
+footer a{color:#347368}
+@media(min-width:720px){.thumbs{grid-template-columns:repeat(3,1fr)}.text{font-size:15px}.col{padding:16px}.col h2{font-size:17px}}
+</style></head><body>
+<header><img src="../sanbaragi-icon.png" alt=""><div><b>산바라기 지인에게 추천하기</b><span>폰은 주머니에, 산행은 산바라기가 · 등산 기록 앱(안드로이드)</span></div></header>
+<div class="wrap">
+<p class="thanks">소개해 주셔서 고맙습니다. 아래 두 가지만 있으면 모임에 바로 올릴 수 있어요.</p>
+<ol class="steps">
+<li><b>이미지 5장 받기</b>를 누르면 사진첩에 저장됩니다.</li>
+<li>모임(밴드·오픈채팅·카페) 글쓰기에서 <b>이미지 5장을 1→5 순서로</b> 올립니다.</li>
+<li><b>텍스트 복사</b>를 누르고 글쓰기 칸에 <b>붙여넣기</b> 합니다.</li>
+<li>모임 규칙에서 소개 글이 허용된 곳에만 올려 주세요.</li>
+</ol>
+<div class="cols">
+<section class="col">
+<h2>① 이미지 5장</h2>
+<button class="btn dl" id="dlAll">이미지 5장 받기</button>
+<span class="sub" id="shareWrap" hidden><button id="shareBtn">밴드·카톡으로 바로 보내기</button></span>
+<span class="sub"><a href="sanbaragi-intro5.zip" download="산바라기-소개5장.zip">PC는 zip으로 받기</a></span>
+<div class="thumbs" id="thumbs"></div>
+</section>
+<section class="col">
+<h2>② 소개 글</h2>
+<button class="btn cp" id="copy">텍스트 복사</button>
+<div class="msg" id="msg"></div>
+<div class="text" id="txt">산에 다니는 분이 직접 만든 등산 기록 앱 「산바라기」를 소개합니다.
+
+· 앱을 켜지 않아도 들머리에서 산행 기록이 알아서 시작돼요
+· 장갑 낀 채로 「마루야~ 정상은?」 물으면 말로 답해 줘요
+· 길을 벗어나면 바로 알려 줘요
+· 대장이 일정 링크 하나 보내면 회원 모두 같은 코스가 들어가요
+
+안드로이드 폰 · Play 스토어에서 「산바라기」 검색
+설치: https://play.google.com/store/apps/details?id=com.aifactory.sanmaru&amp;referrer=utm_source%3Dpapi%26utm_medium%3Dweb%26utm_campaign%3Dsb_kr_w1_kit
+사용법: https://papi.kr/sanbaragi/</div>
+</section>
+</div>
+</div>
+<footer>사용법 안내 <a href="../">papi.kr/sanbaragi</a></footer>
+<script>
+const N = 5, files = Array.from({length: N}, (_, i) => `sanbaragi-${i + 1}.jpg`);
+const th = document.getElementById('thumbs');
+files.forEach((f, i) => {
+  th.insertAdjacentHTML('beforeend', `<a href="${f}" download="산바라기-${i + 1}.jpg"><img src="${f}" alt="소개 이미지 ${i + 1}" loading="lazy"><i>${i + 1}</i></a>`);
+});
+// 5장을 차례로 내려받는다(크롬은 처음 한 번 「여러 파일 다운로드」를 묻는다 — 허용)
+document.getElementById('dlAll').onclick = async () => {
+  for (let i = 0; i < N; i++) {
+    const a = document.createElement('a');
+    a.href = files[i]; a.download = `산바라기-${i + 1}.jpg`;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise(r => setTimeout(r, 600));
+  }
+};
+// 폰에서 파일 공유가 되면 밴드·카톡으로 바로 보내기
+(async () => {
+  if (!navigator.canShare) return;
+  try {
+    const blobs = await Promise.all(files.map(f => fetch(f).then(r => r.blob())));
+    const fs = blobs.map((b, i) => new File([b], `산바라기-${i + 1}.jpg`, {type: 'image/jpeg'}));
+    if (!navigator.canShare({files: fs})) return;
+    document.getElementById('shareWrap').hidden = false;
+    document.getElementById('shareBtn').onclick = () =>
+      navigator.share({files: fs}).catch(() => {});
+  } catch (e) {}
+})();
+const msg = document.getElementById('msg');
+document.getElementById('copy').onclick = async () => {
+  const t = document.getElementById('txt').innerText;
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  msg.textContent = '복사했어요 — 글쓰기 칸에 붙여 넣으세요';
+  setTimeout(() => msg.textContent = '', 3000);
+};
+</script>
+</body></html>
