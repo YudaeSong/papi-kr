@@ -24,6 +24,10 @@ header b{font-size:20px} header span{display:block;font-size:13px;opacity:.8}
 .btn{display:block;width:100%;border:0;border-radius:10px;padding:13px 6px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
 .dl{background:#347368;color:#fff}
 .cp{background:#BC4B36;color:#fff}
+.sh{background:#fff;color:#347368;border:2px solid #347368;margin-top:8px}
+.thumbs a.done::after{content:'✓ 받음';position:absolute;right:4px;top:4px;background:#347368;color:#fff;font-size:11px;border-radius:4px;padding:0 5px}
+.hint{margin-top:6px;font-size:12.5px;color:#555;text-align:center}
+@media(hover:hover) and (pointer:fine){.hint{display:none}}
 .sub{display:block;margin-top:6px;font-size:12.5px;text-align:center;color:#347368}
 .sub button{background:none;border:0;font:inherit;color:#347368;text-decoration:underline;cursor:pointer}
 .thumbs{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -40,7 +44,7 @@ footer a{color:#347368}
 <div class="wrap">
 <p class="thanks">소개해 주셔서 고맙습니다. 아래 두 가지만 있으면 모임에 바로 올릴 수 있어요.</p>
 <ol class="steps">
-<li><b>이미지 5장 받기</b>를 누르면 사진첩에 저장됩니다.</li>
+<li id="step1"><b>이미지 5장 받기</b>를 누르면 사진첩에 저장됩니다.</li>
 <li>모임(밴드·오픈채팅·카페) 글쓰기에서 <b>이미지 5장을 1→5 순서로</b> 올립니다.</li>
 <li><b>텍스트 복사</b>를 누르고 글쓰기 칸에 <b>붙여넣기</b> 합니다.</li>
 <li>모임 규칙에서 소개 글이 허용된 곳에만 올려 주세요.</li>
@@ -49,9 +53,10 @@ footer a{color:#347368}
 <section class="col">
 <h2>① 이미지 5장</h2>
 <button class="btn dl" id="dlAll">이미지 5장 받기</button>
-<span class="sub" id="shareWrap" hidden><button id="shareBtn">밴드·카톡으로 바로 보내기</button></span>
+<div id="shareWrap" hidden><button class="btn sh" id="shareBtn">밴드·카톡으로 5장 바로 보내기</button></div>
 <span class="sub"><a href="sanbaragi-intro5.zip" download="산바라기-소개5장.zip">PC는 zip으로 받기</a></span>
 <div class="thumbs" id="thumbs"></div>
+<p class="hint">안 받아지면 사진을 길게 눌러 「이미지 저장」을 누르세요.</p>
 </section>
 <section class="col">
 <h2>② 소개 글</h2>
@@ -77,15 +82,33 @@ const th = document.getElementById('thumbs');
 files.forEach((f, i) => {
   th.insertAdjacentHTML('beforeend', `<a href="${f}" download="산바라기-${i + 1}.jpg"><img src="${f}" alt="소개 이미지 ${i + 1}" loading="lazy"><i>${i + 1}</i></a>`);
 });
-// 5장을 차례로 내려받는다(크롬은 처음 한 번 「여러 파일 다운로드」를 묻는다 — 허용)
-document.getElementById('dlAll').onclick = async () => {
-  for (let i = 0; i < N; i++) {
-    const a = document.createElement('a');
-    a.href = files[i]; a.download = `산바라기-${i + 1}.jpg`;
-    document.body.appendChild(a); a.click(); a.remove();
-    await new Promise(r => setTimeout(r, 600));
-  }
-};
+function saveOne(i) {
+  const a = document.createElement('a');
+  a.href = files[i]; a.download = `산바라기-${i + 1}.jpg`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+const dl = document.getElementById('dlAll');
+if (/SamsungBrowser/i.test(navigator.userAgent)) {
+  // 삼성 인터넷은 한 번 누를 때 한 장만 받고 나머지는 묻지 않고 버린다 → 누를 때마다 다음 장
+  document.getElementById('step1').innerHTML = '<b>이미지 받기</b> 단추를 <b>5번</b> 누르면 1→5 순서로 사진첩에 저장됩니다.';
+  let next = 0;
+  const label = () => dl.textContent = next < N ? `이미지 ${next + 1}/${N} 받기` : '5장 다 받았어요 · 다시 받기';
+  label();
+  dl.onclick = () => {
+    if (next >= N) {
+      next = 0; [...th.children].forEach(a => a.classList.remove('done')); label(); return;
+    }
+    saveOne(next); th.children[next].classList.add('done'); next++; label();
+  };
+} else {
+  // 5장을 차례로 내려받는다(크롬은 처음 한 번 「여러 파일 다운로드」를 묻는다 — 허용)
+  dl.onclick = async () => {
+    for (let i = 0; i < N; i++) {
+      saveOne(i);
+      await new Promise(r => setTimeout(r, 600));
+    }
+  };
+}
 // 폰에서 파일 공유가 되면 밴드·카톡으로 바로 보내기
 (async () => {
   if (!navigator.canShare) return;
